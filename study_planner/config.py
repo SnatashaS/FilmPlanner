@@ -9,6 +9,6 @@ TASKS_FILE = BASE_DIR / "tasks.json"  #C:\Users\teacher\Desktop\StudyPlanner\tas
 #C:Users/Maxim/StudyPlanner/tasks.json
 
 
-PRIORITIES = ("Низкий", "Средний", "Высокий")
-FILTERS = ("Все", "Невыполненные", "Выполненные")
+PRIORITIES = ("Комедия", "Драма", "Фантастика", "Ужасы", "Мультфильм")
+FILTERS = ("Все", "Непросмотренные", "Просмотренные")
 

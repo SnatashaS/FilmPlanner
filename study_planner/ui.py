@@ -18,7 +18,7 @@ class StudyPlannerApp:
 
         self.title_var= tk.StringVar()
         self.deadline_var = tk.StringVar()
-        self.priority_var = tk.StringVar(value=PRIORITIES[1])
+        self.priority_var = tk.StringVar(value=PRIORITIES[2])
         self.filter_var = tk.StringVar(value=FILTERS[0])
         self.stats_var = tk.StringVar()
 
@@ -33,33 +33,42 @@ class StudyPlannerApp:
         self.root.columnconfigure(0, weight=1)
         self.root.rowconfigure(1, weight=1)
 
-        form = ttk.LabelFrame(self.root, text="Новая задача", padding=12)
+        form = ttk.LabelFrame(self.root, text="Новый фильм", padding=12)
         form.grid(row=0, column=0, padx=12, pady=(12, 6), sticky="ew")
         form.columnconfigure(1, weight=1)
 
-        ttk.Label(form, text="Название:").grid(row=0, column=0, padx=(0,8), pady=4, sticky="w")
+        ttk.Label(form, text="Название фильма:").grid(row=0, column=0, padx=(0,8), pady=4, sticky="w")
         ttk.Entry(form, textvariable=self.title_var).grid(row=0, column=1, padx=(0,8), pady=4, sticky="ew")
 
-        ttk.Label(form, text="Дедлайн:").grid(row=1, column=0, padx=(0,8), pady=4, sticky="w")
-        ttk.Entry(form, textvariable=self.deadline_var).grid(row=1, column=1, padx=(0,8), pady=4, sticky="ew")
-        ttk.Label(form, text="ДД.ММ.ГГГГ").grid(row=1, column=2, pady=4, sticky="w")
 
+        row_grid = ttk.Frame(form)
+        row_grid.grid(row=1, column=0, padx=12, pady=(12, 6), sticky="ew")
+        ttk.Label(row_grid, text="Дата просмотра:").grid(row=1, column=0, padx=(0,8), pady=4)
+        ttk.Entry(row_grid, textvariable=self.deadline_var).grid(row=1, column=1, padx=(0,8), pady=4, sticky="ew")
+        ttk.Label(row_grid, text="ДД.ММ.ГГГГ").grid(row=1, column=2, pady=4, sticky="w")
 
-        ttk.Label(form, text="Приоритет: ").grid(row=2, column=0, padx=(0,8), pady=4, sticky="w")
+        ttk.Label(row_grid, text="Жанр: ").grid(row=1, column=3, padx=(0,8), pady=4, sticky="w")
         ttk.Combobox(
-            form,
+            row_grid,
             textvariable=self.priority_var,
             values=PRIORITIES,
             state="readonly",
             width=18
-        ).grid(row=2, column=1, padx=(0,8), pady=4, sticky="w")
+        ).grid(row=1, column=4, padx=(0,8), pady=4, sticky="ew")
 
         buttons = ttk.Frame(form)
-        buttons.grid(row=3, column=1, pady=(8,0), sticky="w")
-        ttk.Button(buttons, text="Добавить задачу", command=self._add_task).grid(row=0, column=0, padx=(0,8))
-        ttk.Button(buttons, text="Очистить", command=self._clear_form).grid(row=0, column=1)
+        buttons.grid(row=2, column=0, pady=(8,0), sticky="e")
+        ttk.Button(buttons, text="Добавить фильм", command=self._add_task).grid(row=0, column=1, padx=(0,8))
+        ttk.Button(buttons, text="Очистить", command=self._clear_form).grid(row=0, column=2, padx=(0,8))
+        ttk.Button(buttons, text="Заполнить пример", command=...).grid(row=0, column=3)
 
-        content = ttk.LabelFrame(self.root, text="Список задач", padding=12)
+
+
+
+
+        
+
+        content = ttk.LabelFrame(self.root, text="Список фильмов", padding=12)
         content.grid(row=1, column=0, padx=12, pady=6, sticky="nsew")
         content.rowconfigure(1, weight=1)   
         content.columnconfigure(0, weight=1)
@@ -87,10 +96,10 @@ class StudyPlannerApp:
         actions = ttk.Frame(self.root, padding=(12,6))
         actions.grid(row=2, column=0, sticky="ew")
 
-        ttk.Button(actions, text="Выполнено", command=self._toggle_done).grid(row=0, column=0, padx=(0,8))
-        ttk.Button(actions, text="Удалить", command=self._delete_task).grid(row=0, column=1, padx=(0,8))
-        ttk.Button(actions, text="Сохранить", command=self._save_tasks).grid(row=0, column=2, padx=(0,8))
-        ttk.Button(actions, text="Сбросить все", command=self._reset_tasks).grid(row=0, column=3, padx=(0,8))
+        ttk.Button(actions, text="Отметить просмотренным", command=self._toggle_done).grid(row=0, column=0, padx=(0,8))
+        ttk.Button(actions, text="Удалить фильм", command=self._delete_task).grid(row=0, column=1, padx=(0,8))
+        ttk.Button(actions, text="Сохранить список", command=self._save_tasks).grid(row=0, column=2, padx=(0,8))
+        ttk.Button(actions, text="Очистить список", command=self._reset_tasks).grid(row=0, column=3, padx=(0,8))
 
         footer = ttk.Frame(self.root, padding=(12,6,12,12))
         footer.grid(row=3, column=0, sticky="ew")
@@ -132,7 +141,7 @@ class StudyPlannerApp:
 
 
         total_count, done_count = self.service.statistics()
-        self.stats_var.set(f"Всего задач: {total_count} | Выполнено: {done_count}")
+        self.stats_var.set(f"Всего фильмов: {total_count} | Просмотрено: {done_count}")
 
 
     def _paint_task(self, visible_position: int, priority: str, done: bool) -> None:
